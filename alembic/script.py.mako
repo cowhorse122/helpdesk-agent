@@ -1,0 +1,28 @@
+"""${message}
+
+迁移版本 ID：${up_revision}
+父版本：${down_revision | comma,n}
+创建时间：${create_date}
+
+"""
+from typing import Sequence, Union
+
+from alembic import op
+import sqlalchemy as sa
+${imports if imports else ""}
+
+# Alembic 使用的迁移版本标识。
+revision: str = ${repr(up_revision)}
+down_revision: Union[str, Sequence[str], None] = ${repr(down_revision)}
+branch_labels: Union[str, Sequence[str], None] = ${repr(branch_labels)}
+depends_on: Union[str, Sequence[str], None] = ${repr(depends_on)}
+
+
+def upgrade() -> None:
+    """执行数据库升级。"""
+    ${upgrades if upgrades else "pass"}
+
+
+def downgrade() -> None:
+    """执行数据库回滚。"""
+    ${downgrades if downgrades else "pass"}
