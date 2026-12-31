@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_model: str = ""
 
-    # ── Embedding ──
+    # ── 向量化（Embedding）──
     embedding_base_url: str = ""
     embedding_api_key: str = ""
     embedding_model: str = ""
