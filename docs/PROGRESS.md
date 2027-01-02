@@ -1,6 +1,6 @@
 # 项目进度（PROGRESS）
 
-> 最近更新：2027-01-01 ｜ 状态：M1 底座已完成，准备进入 M2
+> 最近更新：2027-01-01 ｜ 状态：M2 进行中（RAG · 文档切块与入库完成）
 
 ## 一句话
 
@@ -27,9 +27,9 @@ Python 3.11 · FastAPI · LangGraph · PostgreSQL 16 + pgvector · Redis · SQLA
 - 依赖安装（`pip install -e ".[dev]"`）
 - Docker Compose：`helpdesk-postgres`（pgvector/pgvector:pg16，5432）、`helpdesk-redis`（redis:7-alpine，6379）
 - `.env.example` 与配置约定
-- pp/core/config.py（pydantic-settings 读取 .env）
-- pp/db/session.py（SQLAlchemy engine / SessionLocal / get_db）
-- pp/db/models.py（users / tickets / leave_balances / audit_logs / knowledge_chunks）
+- `app/core/config.py`（pydantic-settings 读取 .env）
+- `app/db/session.py`（SQLAlchemy engine / SessionLocal / get_db）
+- `app/db/models.py`（users / tickets / leave_balances / audit_logs / knowledge_chunks）
 - Alembic 初始化与首版迁移（`e9157d3f942c`），已执行到 PostgreSQL
 - pgvector 扩展 1.0.0，`knowledge_chunks.embedding` 为 1024 维向量
 
@@ -40,8 +40,10 @@ Python 3.11 · FastAPI · LangGraph · PostgreSQL 16 + pgvector · Redis · SQLA
 - [x] `app/db/models.py`（knowledge_chunks / users / tickets / leave_balances / audit_logs）
 - [x] Alembic 迁移
 - [x] pgvector 扩展与 1024 维向量列
-- [ ] `data/docs/` 虚拟公司制度文档
-- [ ] `scripts/ingest_docs.py`（切分 → embedding → 入库）
+- [x] `data/docs/` 虚拟公司制度文档
+- [x] `app/rag/chunker.py`（Markdown 按标题切块）
+- [x] `app/rag/embedder.py`（批量 embedding，1024 维）
+- [x] `scripts/ingest_docs.py`（切分 → embedding → 入库）
 - [ ] `app/rag/retriever.py`（top-k 检索）
 - [ ] `/chat`（RAG + 引用）
 - [ ] `data/eval/eval_set.jsonl`（100 条）

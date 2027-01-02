@@ -1,0 +1,40 @@
+{
+  "documents": [
+    {
+      "doc_id": "employee-handbook",
+      "title": "员工手册",
+      "file": "employee_handbook.md",
+      "visibility": "all"
+    },
+    {
+      "doc_id": "attendance-leave",
+      "title": "考勤请假制度",
+      "file": "attendance_leave.md",
+      "visibility": "all"
+    },
+    {
+      "doc_id": "travel-expense",
+      "title": "差旅报销制度",
+      "file": "travel_expense.md",
+      "visibility": "all"
+    },
+    {
+      "doc_id": "it-repair-guide",
+      "title": "IT 设备报修指南",
+      "file": "it_repair_guide.md",
+      "visibility": "all"
+    },
+    {
+      "doc_id": "information-security",
+      "title": "信息安全规范",
+      "file": "information_security.md",
+      "visibility": "all"
+    },
+    {
+      "doc_id": "compensation-benefits",
+      "title": "薪酬福利说明",
+      "file": "compensation_benefits.md",
+      "visibility": "hr"
+    }
+  ]
+}
